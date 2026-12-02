@@ -56,6 +56,7 @@ def main():
     _table("by position band (m/(2k+1) in eighths):", rows, lambda x: x["band"])
     _table("by f decile:", rows, lambda x: int(x["f"] * 10))
     _table("by team holding the record:", rows, lambda x: x["team"])
+    _table("by n range:", rows, lambda x: "n<=100" if x["n"] <= 100 else ("101-400" if x["n"] <= 400 else "401-1000"))
     print("top 30 by gap_score:")
     for x in sorted(rows, key=lambda x: -x["gs"])[:30]:
         print(f"  n={x['n']:4d} k={x['k']:2d} m={x['m']:3d} f={x['f']:.4f} ours={x['ours']:.9f} best={x['best']:.9f} "
