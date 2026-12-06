@@ -152,6 +152,9 @@ def _wall_rows(cc, dc, Lc, r, row0, n, kap):
     return (np.concatenate(R), np.concatenate(C), np.concatenate(V), np.concatenate(B))
 
 
+_LAST = {}
+
+
 def _lp_step(xya, r, ell_hi, kap, elastic):
     n = len(xya)
     I, J = _near_pairs(xya, SQ2 + 2 * SQ2 * r + 1e-6)
@@ -162,7 +165,8 @@ def _lp_step(xya, r, ell_hi, kap, elastic):
     s = np.sin(xya[:, 2])[:, None]
     dcx = H * (-SGN[:, 0] * s - SGN[:, 1] * c)
     dcy = H * (SGN[:, 0] * c - SGN[:, 1] * s)
-    kk = 0.0 if elastic else kap
+#    kk = 0.0 if elastic else kap
+    kk = kap
     pr, pc, pv, pb = _pair_rows(xya, I, J, r, kk, 3 * n + 1 if elastic else None)
     wr, wc, wv, wb = _wall_rows((cx - ox, cy - oy), (dcx, dcy), Lc, r, len(pb), n, kk)
     A = coo_matrix((np.concatenate([pv, wv]),
@@ -178,6 +182,7 @@ def _lp_step(xya, r, ell_hi, kap, elastic):
                   options={"primal_feasibility_tolerance": 1e-10,
                            "dual_feasibility_tolerance": 1e-10})
     if res.status != 0:
+        _LAST["msg"] = f"{res.status} {res.message}"
         return None
     u = res.x[:3 * n].reshape(n, 3)
     new = xya.copy()
@@ -199,19 +204,31 @@ def lp_polish(xya, r0=2e-3, r_min=1e-9, r_max=1e-2, max_iter=300, kap0=1.0,
     it = 0
     why = "max_iter"
 
+    lpfail = 0
+
     for it in range(1, max_iter + 1):
         if r < r_min:
             why = "r_min"
             break
         out = _lp_step(xya, r, 20.0 if repair else 4.0, kap, repair)
         if out is None:
+            lpfail += 1
             if verbose:
-                print(f"  lp_fail r={r:.1e} repair={repair}")
-            if repair:
-                why = "repair_failed"
+                print(f"  lp_fail r={r:.1e} repair={repair} {_LAST.get('msg', '')}")
+            if lpfail > 6:
+                why = "repair_failed" if repair else "lp_fail"
                 break
             r /= 2
             continue
+        lpfail = 0
+#        if out is None:
+#            if verbose:
+#                print(f"  lp_fail r={r:.1e} repair={repair}")
+#            if repair:
+#                why = "repair_failed"
+#                break
+#            r /= 2
+#            continue
         new, ell, w = out
         mg_new = min_gap(new)
         if repair:
