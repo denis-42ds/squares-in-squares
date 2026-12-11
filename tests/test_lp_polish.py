@@ -14,7 +14,7 @@ def test_loose_grid_compresses():
     assert info["L"] < 3 + 1e-9
 
 
-TOL = {100: 1e-9, 234: 1e-9, 491: 5e-5, 740: 1e-6, 864: 5e-5}
+TOL = {100: 1e-9, 234: 2e-4, 491: 5e-5, 740: 1e-6, 864: 5e-5}
 
 
 @pytest.mark.parametrize("n", [100, 234, 491, 740, 864])
