@@ -25,3 +25,17 @@ jonathan1506 / JoeGun (dataset "JoeGun Squares in Squares Packings", 129 layouts
 Seventh public file (kalidenaiarys, LB 22.0726806940, Apache-2.0) additionally credits, per its description (not independently verified):
 The baseline is the scored Contact Residual Search V51 by Sargis Khachatryan (avazaku). We compared the scored Deep EDA & Analogies V90 by evgendvorkin, Squares Dec14 12 Layout Merge V1 by penguin069, and our V43. The linked notebooks retain their upstream source credits and use the Apache 2.0 license.
 The refinements for sizes 748, 753 and 965 start from Best Packings V8 by seddiktrk, Deep EDA & Analogies V90, and Squares Dec14 Hopper 168 V1 by penguin069, respectively.
+
+Eights public file (katsudonchan, LB 22.0672801987, Apache-2.0) additionally credits, per its description (not independently verified):
+All packings are from public sources; this notebook adds the merge + verification procedure.
+- cosmorin — Squares in Squares Database and best packings (incl. Joost de Winter pinwheel certificates)
+- alexchilton — Squares 101 starter kit best_current.csv
+- goodpjw2008 — union/register packings and tools
+- alessandrodaldossi — "A Few Hints from 1000 Square Packings" notebook output
+- prvsiyan — "A Square Deal | Research to Verified Packings" notebook output (67 adopted sizes)
+- cosmorin — database v12 best_packings_submission.csv (4 adopted sizes); alexchilton — starter kit best_current.csv (3 adopted sizes); goodpjw2008 — union-register dataset v209 submission.csv (6 adopted sizes)
+- cosmorin — database v12 (attached source, base chimera)
+- evgendvorkin (dataset v57), alexchilton, dennis6886, avazaku, alessandrodaldossi — attached sources that contributed to previous steps
+- seddiktrk — best-packings-data v19 (attached source)
+- goodpjw2008 — union/register dataset v209 (attached source)
+- evgendvorkin, alessandrodaldossi, seddiktrk, malyshevdanil, zangar09417, dennis6886 and other public notebook/dataset authors attached as sources
