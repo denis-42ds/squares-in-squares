@@ -96,10 +96,22 @@ cd squares-in-squares
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-pytest
 ```
 
 Command-line interface: `baseline`, `verify FILE`, `ingest FILE`, `build`.
+
+## Checks (run before every commit)
+
+```bash
+ruff check .
+pytest
+```
+
+One line, as used in practice:
+
+```bash
+git status -s && git diff --check && ruff check . && pytest
+```
 
 ## Data and external sources
 
