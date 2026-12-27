@@ -69,3 +69,6 @@ Every packing in this verified union comes directly from generously shared publi
 | prvsiyan | A Square Deal: Research to Verified Packings |
 | avazaku | Square Packing: Rotate Only the Tilted Squares |
 | alessandrodaldossi | A Few Hints from 1000 Square Packings |
+
+Eleventh public file (avazaku, LB 22.0463366299, Apache-2.0) additionally credits, per its description (not independently verified):
+I replaced 688, 799 and 966 in Best Packings V163 with Hopper V306 layouts and refined 547 with the contact LP. I share the adapted packing data under CC BY-SA 4.0. Additional credits document upstream layouts and methods. The linked Kaggle notebooks use Apache 2.0 for code. Layouts and adaptations retain their source terms. The Bank and Union datasets use CC BY 4.0. ShareAlike applies to 587, 735, 751, 866 and other inherited CC BY-SA 4.0 layouts and their adaptations.
